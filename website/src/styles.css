@@ -1,0 +1,96 @@
+/* Inês Amorim — a white sheet of paper with photographs on it, like a photo album.
+   Minimal on purpose: thin Futura-like type (Jost), lots of white, no colour but the pictures. */
+:root {
+  --paper: #ffffff;
+  --ink: #1d1d1d;
+  --muted: #8a8a8a;
+  --line: #e6e6e6;
+  --veil: rgba(20, 18, 16, .62);
+  --font: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  --page: 1180px;
+  --gutter: clamp(16px, 4vw, 48px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-weight: 300; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+.muted { color: var(--muted); }
+.center-text { text-align: center; padding: 80px 0; }
+
+.sheet { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); min-height: 100vh; display: flex; flex-direction: column; }
+
+/* header: nav left · name centre · drawing right */
+.header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 28px 0 56px; }
+.nav { display: flex; gap: 26px; font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; }
+.nav a { color: var(--ink); opacity: .75; }
+.nav a:hover, .nav a.on { opacity: 1; font-weight: 500; }
+.name { font-size: clamp(1.4rem, 2.6vw, 1.85rem); font-weight: 300; letter-spacing: .01em; white-space: nowrap; }
+.logo { justify-self: end; }
+.logo img { height: 74px; width: auto; }
+
+/* work grid */
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 6vw, 72px); row-gap: clamp(14px, 1.6vw, 18px); }
+.tile { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #f1f0ee; }
+.tile img, .tile-empty { width: 100%; height: 100%; object-fit: cover; display: block; }
+.veil {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: var(--veil); color: #fff; text-align: center; padding: 16px; opacity: 0; transition: opacity .3s ease;
+}
+.veil-title { text-transform: uppercase; letter-spacing: .06em; font-size: clamp(.85rem, 1.4vw, 1.05rem); font-weight: 400; }
+.veil-year { font-size: .85rem; }
+.tile:hover .veil, .tile:focus-visible .veil { opacity: 1; }
+.tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* touch screens can't hover: show the caption permanently, softer */
+@media (hover: none) {
+  .veil { opacity: 1; background: linear-gradient(transparent 45%, rgba(0,0,0,.55)); justify-content: flex-end; gap: 2px; }
+}
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+
+/* project page */
+.project { max-width: 960px; margin: 0 auto; width: 100%; }
+.project-head { text-align: center; margin-bottom: 36px; }
+.project-head h1 { font-weight: 300; font-size: clamp(1.4rem, 3vw, 2rem); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; line-height: 1.25; }
+.project-meta { color: var(--muted); margin: 0; font-size: .95rem; }
+.video { position: relative; aspect-ratio: 16 / 9; background: #000; margin-bottom: 40px; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.project-img { width: 100%; margin-bottom: 40px; }
+.project-text { max-width: 640px; margin: 0 auto 48px; font-size: 1.02rem; }
+.project-text p { margin: 0 0 1em; }
+.credits { margin: 28px 0 0; display: grid; gap: 4px; font-size: .9rem; }
+.credits div { display: flex; gap: 12px; }
+.credits dt { color: var(--muted); min-width: 40%; text-align: right; }
+.credits dd { margin: 0; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gallery img { width: 100%; height: auto; object-fit: cover; grid-column: 1 / -1; }
+.gallery img.tall { grid-column: auto; }
+@media (max-width: 640px) { .gallery img.tall { grid-column: 1 / -1; } }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; margin: 64px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: .9rem; }
+.pager a:last-child { text-align: right; }
+.pager a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 6vw, 80px); align-items: start; max-width: 1000px; margin: 0 auto; width: 100%; }
+.about.no-portrait { grid-template-columns: 1fr; max-width: 640px; }
+.portrait { width: 100%; height: auto; }
+.about-text { font-size: 1.05rem; }
+.about-text p { margin: 0 0 1em; }
+.contact { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.copy { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; }
+.copy-hint { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+@media (max-width: 720px) { .about { grid-template-columns: 1fr; } }
+
+.main { flex: 1; animation: fade .35s ease; }
+@keyframes fade { from { opacity: 0; } }
+.footer { display: flex; justify-content: center; gap: 16px; padding: 72px 0 32px; font-size: .8rem; color: var(--muted); }
+.demo-badge { border: 1px solid var(--line); padding: 0 8px; }
+
+@media (max-width: 640px) {
+  .header { grid-template-columns: 1fr auto; padding-bottom: 32px; row-gap: 10px; }
+  .name { grid-column: 1; grid-row: 1; }
+  .logo { grid-column: 2; grid-row: 1 / span 2; }
+  .logo img { height: 60px; }
+  .nav { grid-column: 1; grid-row: 2; gap: 20px; font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) { .main { animation: none; } .veil { transition: none; } }

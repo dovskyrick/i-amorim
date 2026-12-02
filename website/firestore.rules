@@ -1,0 +1,27 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Admin accounts allowed to edit: Firebase Auth UIDs only (this repo is PUBLIC — never emails).
+    // The back-office header shows the signed-in UID. Keep identical to storage.rules.
+    // Publish: Firebase console → Firestore → Rules (paste this file) → Publish.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid in [
+          'REPLACE-WITH-ADMIN-UID'
+        ];
+    }
+
+    // One document per project (film or photo series).
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // site/about — bio, portrait, contact, logo
+    match /site/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
