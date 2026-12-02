@@ -3,10 +3,10 @@
 Tick them off in order. About 30 words per step. Tell Claude whenever a step hands back a value (config, UID).
 
 ## 1. [ ] Turn on GitHub Pages
-Repo Settings → Pages → Build and deployment → Source: "GitHub Actions". Then Actions → "Deploy website to GitHub Pages" → Run workflow. The site appears at dovskyrick.github.io/i-amorim, in demo mode.
+Repo Settings → Pages → Build and deployment → Source: "GitHub Actions". After step 2 the workflow runs by itself (or Actions → Run workflow). The site appears at dovskyrick.github.io/i-amorim, in demo mode.
 
-## 2. [ ] Check the deploy branch
-The first push made claude/nifty-mccarthy-pa4kbf the default branch. Prefer main? Merge into main, set it default in Settings → Branches. If deploy says "branch not allowed", edit Settings → Environments → github-pages.
+## 2. [ ] Create main from Claude's branch
+The code is on claude/nifty-mccarthy-pa4kbf; main doesn't exist yet, and Pages deploys only from main. Open a pull request into main (GitHub offers it) and merge. Pushing main triggers the deploy.
 
 ## 3. [ ] Create the Firebase project
 Firebase console → Add project → "i-amorim". Analytics is unnecessary. Keep it separate from nhecus and dovsky. Storage needs the Blaze plan; set a five-euro budget alert in Billing for peace of mind.
