@@ -2,13 +2,13 @@
 
 Tick them off in order. About 30 words per step. Tell Claude whenever a step hands back a value (config, UID).
 
-## 1. [ ] Turn on GitHub Pages
+## 1. [x] Turn on GitHub Pages
 Repo Settings → Pages → Build and deployment → Source: "GitHub Actions". After step 2 the workflow runs by itself (or Actions → Run workflow). The site appears at dovskyrick.github.io/i-amorim, in demo mode.
 
 ## 2. [x] Create main (done) — optional: make main the deploy branch
 Pages deploys only from the default branch (now Claude's branch, which works). To use main: Settings → General → Default branch → main, then Settings → Environments → github-pages → add main.
 
-## 3. [ ] Create the Firebase project
+## 3. [x] Create the Firebase project
 Firebase console → Add project → "i-amorim". Analytics is unnecessary. Keep it separate from nhecus and dovsky. Storage needs the Blaze plan; set a five-euro budget alert in Billing for peace of mind.
 
 ## 4. [x] Register the web app
