@@ -8,7 +8,7 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null
         && request.auth.uid in [
-          'REPLACE-WITH-ADMIN-UID'
+          'HxAH2OqfKTbHwcoO3Df6FTi5UcI2'  // admin (email + password, i-amorim back-office)
         ];
     }
 

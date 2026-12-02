@@ -14,13 +14,13 @@ Firebase console → Add project → "i-amorim". Analytics is unnecessary. Keep 
 ## 4. [x] Register the web app
 Project settings → General → Your apps → Web (</>). Name it "i-amorim-web", skip Firebase Hosting for now. Copy the firebaseConfig object and paste it to Claude; web configs are public by design.
 
-## 5. [ ] Create Firestore and Storage
+## 5. [x] Create Firestore and Storage
 Build → Firestore Database → Create, production mode, region europe-west1. Then Build → Storage → Get started, same region. Storage holds photos only; films stay on YouTube or Vimeo, embedded by link.
 
-## 6. [ ] Enable the admin login
+## 6. [x] Enable the admin login
 Authentication → Sign-in method → Email/Password → Enable. Users → Add user with Inês's email and a strong password (or a temporary one; she can use "Set / forgot password"). Never write emails into this repo.
 
-## 7. [ ] Send Claude the UID
+## 7. [x] Send Claude the UID
 Authentication → Users → copy the long User UID. Claude replaces REPLACE-WITH-ADMIN-UID in firestore.rules and storage.rules. Add your own UID too if you want to help edit. UIDs are safe publicly.
 
 ## 8. [ ] Publish the security rules
