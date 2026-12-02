@@ -11,7 +11,7 @@ Pages deploys only from the default branch (now Claude's branch, which works). T
 ## 3. [ ] Create the Firebase project
 Firebase console → Add project → "i-amorim". Analytics is unnecessary. Keep it separate from nhecus and dovsky. Storage needs the Blaze plan; set a five-euro budget alert in Billing for peace of mind.
 
-## 4. [ ] Register the web app
+## 4. [x] Register the web app
 Project settings → General → Your apps → Web (</>). Name it "i-amorim-web", skip Firebase Hosting for now. Copy the firebaseConfig object and paste it to Claude; web configs are public by design.
 
 ## 5. [ ] Create Firestore and Storage
