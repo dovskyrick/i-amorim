@@ -22,5 +22,6 @@ Vite + React + TypeScript + Firebase (Firestore + Storage + Auth), hash routing,
 - Firestore: `projects/{id}` (see `lib/types.ts`), `site/about`. Storage: `projects/`, `site/` (images only).
 - The back-office edits content only (projects, order, drafts, photos, about, logo) — not layout or theme.
 - No Firebase config ⇒ demo mode (placeholder projects from `src/data/defaults.ts`, "demo content" badge).
-- Deploy (for now): GitHub Pages via `.github/workflows/deploy-pages.yml` → dovskyrick.github.io/i-amorim.
-  Firebase Hosting later, same as nhecus. Human steps: `docs/HIL-setup.md`.
+- Deploy: push → GitHub Pages (`deploy-pages.yml`) = test site dovskyrick.github.io/i-amorim.
+  Live site inesamorim.site = Firebase Hosting (`firebase-hosting.yml`), **manual only**: Actions → Run workflow.
+  Human steps: `docs/HIL-*.md`.
