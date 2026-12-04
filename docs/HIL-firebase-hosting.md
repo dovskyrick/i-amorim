@@ -4,10 +4,10 @@ Goal: the same site also lives at **i-amorim.web.app**, later on her own domain,
 dovskyrick.github.io/i-amorim keeps working. Both read the same Firestore and Storage, so content
 edited in either back-office shows on both. Claude already wrote `.github/workflows/firebase-hosting.yml`.
 
-## 1. [ ] Turn on Hosting
+## 1. [x] Turn on Hosting
 Firebase console → i-amorim project → Build → Hosting → Get started. Click through the wizard and skip its commands; steps 2–4 below do it from your WSL terminal instead, with no service-account clicking.
 
-## 2. [ ] Clone the repo in WSL
+## 2. [x] Clone the repo in WSL
 In your WSL terminal (already logged in to Firebase), clone the repo and install. Check the login is the Google account that owns the i-amorim project.
 
 ```bash
@@ -18,7 +18,7 @@ git clone https://github.com/dovskyrick/i-amorim.git && cd i-amorim/website && n
 npx firebase-tools login:list
 ```
 
-## 3. [ ] One command creates the deploy secret
+## 3. [x] One command creates the deploy secret
 Run this inside `website/`. It opens a GitHub login, creates the service account, and saves the secret FIREBASE_SERVICE_ACCOUNT_I_AMORIM in the repo. No JSON file ever touches your disk.
 
 ```bash
@@ -32,7 +32,7 @@ It may still write workflow files; Claude's workflow already exists, so throw th
 git status --short && git checkout -- . && git clean -fd ../.github
 ```
 
-## 4. [ ] First deploy
+## 4. [x] First deploy
 Actions → "Deploy to Firebase Hosting" → Run workflow. Or straight from WSL, inside `website/`, as below. Then open i-amorim.web.app and its /admin. GitHub Pages stays untouched.
 
 ```bash
@@ -45,10 +45,10 @@ npm run build && npx firebase-tools deploy --only hosting --project i-amorim
 git pull && npx firebase-tools deploy --only firestore:rules,storage --project i-amorim
 ```
 
-## 5. [ ] Check the login domains
+## 5. [x] Check the login domains
 Authentication → Settings → Authorized domains should list i-amorim.web.app and i-amorim.firebaseapp.com (Firebase adds them itself) plus dovskyrick.github.io. Firestore and Storage need no changes: their rules don't care which site asks.
 
-## 6. [ ] Test both sites
+## 6. [x] Test both sites
 Sign in at i-amorim.web.app/admin, change one small thing, save. Reload both sites: the change shows on each. Same database, same photos, so Inês never sees her website down during the move.
 
 ## 7. [ ] Later: buy and connect her domain
