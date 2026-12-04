@@ -1,4 +1,4 @@
-# HIL — things only you can click
+# HIL — setup (GitHub Pages + Firebase)
 
 Tick them off in order. About 30 words per step. Tell Claude whenever a step hands back a value (config, UID).
 
@@ -23,14 +23,17 @@ Authentication → Sign-in method → Email/Password → Enable. Users → Add u
 ## 7. [x] Send Claude the UID
 Authentication → Users → copy the long User UID. Claude replaces REPLACE-WITH-ADMIN-UID in firestore.rules and storage.rules. Add your own UID too if you want to help edit. UIDs are safe publicly.
 
-## 8. [ ] Publish the security rules
+## 8. [x] Publish the security rules
 After Claude commits the UID, paste website/firestore.rules into Firestore → Rules → Publish, and website/storage.rules into Storage → Rules → Publish. Without this, saving from the back-office fails with permission-denied errors.
 
-## 9. [ ] Authorize the login domain
+## 9. [x] Authorize the login domain
 Authentication → Settings → Authorized domains → Add domain: dovskyrick.github.io. Otherwise the back-office login fails with "unauthorized domain". Later, add her own domain too. Localhost is already listed, for local testing.
 
-## 10. [ ] Smoke-test with Inês
+## 10. [x] Smoke-test with Inês
 Open dovskyrick.github.io/i-amorim/admin, sign in, fill About & contact, add one project: cover, YouTube link, text, photos. Reload the public site: it appears and the "demo content" badge disappears.
 
-## 11. [ ] Later: Firebase Hosting and domain
-When she's happy, move hosting to Firebase like nhecus (workflow + FIREBASE_SERVICE_ACCOUNT secret), buy her domain, set the BASE_PATH variable to "/" and add the domain to authorized domains.
+## 11. [ ] Firebase Hosting and her domain
+Next: follow docs/HIL-firebase-hosting.md. The site also goes live at i-amorim.web.app, next to GitHub Pages, both showing the same content. Later her own domain points there.
+
+---
+**Status:** steps 1–10 done — the GitHub Pages site and back-office work. Only step 11 remains.

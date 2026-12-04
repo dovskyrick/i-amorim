@@ -1,0 +1,53 @@
+# website/ (site + /admin/ back-office) → Firebase Hosting: https://i-amorim.web.app
+# Runs next to deploy-pages.yml: both sites are built from the same code and read the same
+# Firestore/Storage, so they always show the same content. Same setup as nhecus / dovsky.
+# Hosting only — rules are published by hand. Needs the FIREBASE_SERVICE_ACCOUNT_I_AMORIM secret
+# (docs/HIL-firebase-hosting.md); until it exists, the deploy step is skipped instead of failing.
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [main, claude/nifty-mccarthy-pa4kbf]
+    paths: ['website/**', '.github/workflows/firebase-hosting.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-live
+  cancel-in-progress: false
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_SECRET: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_I_AMORIM != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Build website (served from the domain root)
+        working-directory: website
+        env:
+          BASE_PATH: /
+        run: npm ci && npm run build
+
+      - name: Deploy to live
+        if: env.HAS_SECRET == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_I_AMORIM }}
+          projectId: i-amorim
+          entryPoint: website
+          channelId: live
+
+      - name: Secret missing — deploy skipped
+        if: env.HAS_SECRET != 'true'
+        run: echo "::warning::Add the FIREBASE_SERVICE_ACCOUNT_I_AMORIM secret (docs/HIL-firebase-hosting.md), then re-run."
