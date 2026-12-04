@@ -1,8 +1,11 @@
+import { useState } from 'react';
+import Lightbox from '../components/Lightbox';
 import { href } from '../lib/route';
 import { embedUrl } from '../lib/video';
 import { meta, paragraphs, type Project } from '../lib/types';
 
 export default function ProjectPage({ slug, data, loading }: { slug: string; data: Project[]; loading: boolean }) {
+  const [open, setOpen] = useState<number | null>(null);
   if (loading) return <p className="muted center-text">Loading…</p>;
   const i = data.findIndex(p => p.slug === slug || p.id === slug);
   const p = data[i];
@@ -45,11 +48,13 @@ export default function ProjectPage({ slug, data, loading }: { slug: string; dat
       {p.gallery.length > 0 && (
         <div className="gallery">
           {p.gallery.map((g, k) => (
-            <img key={k} src={g.url} alt="" loading="lazy" className={(g.aspect ?? 1.5) < 1 ? 'tall' : ''}
-              style={g.aspect ? { aspectRatio: String(g.aspect) } : undefined} />
+            <button key={k} type="button" className="gallery-item" onClick={() => setOpen(k)} aria-label={`Open photo ${k + 1}`}>
+              <img src={g.url} alt="" loading="lazy" />
+            </button>
           ))}
         </div>
       )}
+      {open !== null && <Lightbox pics={p.gallery} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
 
       <nav className="pager">
         {prev ? <a href={href.project(prev.slug)}>← {prev.title}</a> : <span />}
