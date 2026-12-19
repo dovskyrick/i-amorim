@@ -5,7 +5,7 @@ name: Deploy website to GitHub Pages
 
 on:
   push:
-    branches: [main, claude/nifty-mccarthy-pa4kbf, feat/gallery-16x9]
+    branches: [main]
     paths: ['website/**', '.github/workflows/deploy-pages.yml']
   workflow_dispatch:
 
